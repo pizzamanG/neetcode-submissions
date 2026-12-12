@@ -1,0 +1,50 @@
+class Solution:
+
+
+    def lengthOfLIS(self, nums: List[int]) -> int:
+
+        memo = {}
+
+       
+
+        def finder(i):
+
+            if i in memo:
+                return memo[i]
+
+
+            best = 1
+            for j in range(i-1,-1,-1):
+                if nums[j] < nums[i]:
+                    best = max(best, 1 + finder(j))
+
+
+            memo[i] = best
+            return memo[i]
+
+        return(max(finder(i) for i in range(len(nums))))
+
+            
+
+
+
+      
+
+
+
+
+
+
+
+
+
+
+
+
+                
+
+
+
+
+
+        
